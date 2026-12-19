@@ -1,0 +1,38 @@
+% !TeX root = main.tex
+% 这里统一填写个人信息。请把所有示例和方括号中的内容换成自己的。
+% 题名通常中文不超过 24 字，外文不超过 12 个实词。中英文题名不要放引用。
+\newcommand{\TitleCN}{东北大学本科生毕业设计排版示例}
+\newcommand{\TitleEN}{A Typesetting Example for an Undergraduate Thesis at Northeastern University}
+\newcommand{\College}{计算机科学与工程学院}
+\newcommand{\Major}{[专业名称]}
+\newcommand{\AuthorCN}{[学生姓名]}
+\newcommand{\AuthorEN}{[Full Name]}
+\newcommand{\StudentID}{}               % 留空时保留横线
+\newcommand{\Confidentiality}{}         % 按学院要求填写，无需填写时留空
+\newcommand{\SupervisorCN}{[教师姓名]\quad[职称]}
+\newcommand{\SupervisorEN}{[Title and Name]}
+\newcommand{\CoSupervisorCN}{}          % 双导师时填写姓名与职称，单导师留空
+\newcommand{\CoSupervisorEN}{}          % 例如 Associate Professor Li Si
+
+% 三处日期分别对应外封、中文扉页、英文扉页。改届次时请同步修改。
+\newcommand{\DateOuter}{二〇二七年\quad 六月}
+\newcommand{\DateCN}{2027 年 6 月}
+\newcommand{\DateEN}{June 2027}
+\newcommand{\TitlePageHeading}{东北大学本科毕业论文} % 附件 9 中文扉页示例原文
+% 若学院统一要求全称，可改为 东北大学本科生毕业设计（论文）
+\newcommand{\OuterTitle}{\TitleCN}      % 可改成手动分行的外封题目，如 第一行\\第二行
+
+\newcommand{\InnerTitle}{\TitleCN}      % 中文扉页也可单独用 \\ 换行
+
+% 写作开关。把对应行末的 true 改为 false 或反向修改，命令中间不要加空格。
+\NEUexamplestrue      % 改成 \NEUexamplesfalse 可隐藏全套演示段落、图表、示例引文和关键词
+\NEUcompactfalse      % 改成 \NEUcompacttrue 可在写作时取消自动补白，双面定稿请恢复 false
+\NEUappendicestrue    % 不需要附录时改为 \NEUappendicesfalse
+\NEUoutertrue         % 使用学校发放的纸质封皮时，可改成 \NEUouterfalse 去掉彩色外封及封底
+\NEUbacktrue          % 仅去掉末页彩色封底时改成 \NEUbackfalse
+\NEUbluefalse         % 默认 2027 届附件 10 的橙色封皮，改成 \NEUbluetrue 使用附件 9 的蓝绿色示例
+\NEUinnertrue         % 中、英文扉页。按学院要求决定是否保留
+
+% 声明页先在 front/declaration.tex 填好披露信息，打印后亲笔签名、写日期。
+% 将完整 A4 扫描件命名为 signed-declaration.pdf，放在 main.tex 同级目录，
+% 编译时会自动用该 PDF 的第一页替换声明原页。不要仅上传签名图片。

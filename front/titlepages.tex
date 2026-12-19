@@ -1,0 +1,93 @@
+% !TeX root = ../main.tex
+% 本文件由文档类载入。个人信息请在 info.tex 修改。
+\newcommand{\NEU@coverbg}[1]{%
+  \ifNEUblue
+    % 附件 9 原图是横向书封展开图，只显示相应的一面。
+    \ifstrequal{#1}{front}{%
+      \node[anchor=north east,inner sep=0] at (current page.north east)
+        {\includegraphics[width=420mm,height=297mm]{assets/cover-spread.jpg}};%
+    }{%
+      \node[anchor=north west,inner sep=0] at (current page.north west)
+        {\includegraphics[width=420mm,height=297mm]{assets/cover-spread.jpg}};}%
+  \else
+    \node[anchor=north west,inner sep=0] at (current page.north west)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{assets/cover-#1.pdf}};%
+  \fi}
+\newcommand{\NEU@outerrow}[3]{%
+  \node[anchor=base west,inner sep=0] at ([xshift=50mm,yshift=-#1mm]current page.north west)
+    {\makebox[25mm][s]{#2}};%
+  \node[anchor=base west,inner sep=0,text width=106mm,align=left]
+    at ([xshift=83mm,yshift=-#1mm]current page.north west) {#3};}
+\newcommand{\NEU@outerpage}{%
+  \thispagestyle{empty}\noindent
+  \begin{tikzpicture}[remember picture,overlay]
+    \NEU@coverbg{front}
+    \begin{scope}[every node/.style={font=\normalfont\songti\bfseries\NEU@font{15}{32}}]
+      \NEU@outerrow{149}{论\hfill 文\hfill 题\hfill 目}{\OuterTitle}
+      \NEU@outerrow{189}{学\hfill 院\hfill 名\hfill 称}{\College}
+      \NEU@outerrow{201.5}{专\hfill 业\hfill 名\hfill 称}{\Major}
+      \NEU@outerrow{214}{学\hfill 生\hfill 姓\hfill 名}{\AuthorCN}
+      \NEU@outerrow{226.5}{指\hfill 导\hfill 教\hfill 师}{\SupervisorCN}
+      \ifdefempty{\CoSupervisorCN}{}{%
+        \NEU@outerrow{239}{}{\CoSupervisorCN}}
+    \end{scope}
+    \node[inner sep=0,anchor=base,font=\normalfont\songti\NEU@font{16}{24}]
+       at ([xshift=109mm,yshift=-256mm]current page.north west) {\DateOuter};
+  \end{tikzpicture}\par\clearpage}
+\newcommand{\NEUbackcover}{%
+  \ifNEUouter\ifNEUback
+    \clearpage
+    \ifNEUcompact\else\ifodd\value{page}\null\thispagestyle{empty}\clearpage\fi\fi
+    \hypersetup{pageanchor=false}\thispagestyle{empty}\noindent
+    \begin{tikzpicture}[remember picture,overlay]\NEU@coverbg{back}\end{tikzpicture}\par
+    \clearpage
+  \fi\fi}
+\newcommand{\NEU@innerrow}[2]{%
+  \noindent\makebox[37mm][s]{#1}%
+  \makebox[8mm][c]{：}\parbox[t]{74mm}{\raggedright #2\strut}\par}
+\newcommand{\NEU@titleCN}{%
+  \thispagestyle{empty}
+  {\heiti\NEU@font{10.5}{16}\noindent
+    学号\underline{\makebox[36mm]{\StudentID}}\hfill
+    密级\underline{\makebox[36mm]{\Confidentiality}}\par}
+  \vspace*{26mm}
+  {\centering\songti\bfseries\NEU@font{26}{35}\TitlePageHeading\par}
+  \vspace{21mm}
+  {\centering\heiti\NEU@font{22}{32}\InnerTitle\par}
+  \vfill
+  {\centering\begin{minipage}{119mm}
+    \songti\NEU@font{15}{32}
+    \NEU@innerrow{学\hfill 院\hfill 名\hfill 称}{\College}
+    \NEU@innerrow{专\hfill 业\hfill 名\hfill 称}{\Major}
+    \NEU@innerrow{学\hfill 生\hfill 姓\hfill 名}{\AuthorCN}
+    \NEU@innerrow{指\hfill 导\hfill 教\hfill 师}{\SupervisorCN}
+    \ifdefempty{\CoSupervisorCN}{}{\noindent\hspace*{45mm}\CoSupervisorCN\par}
+  \end{minipage}\par}
+  \vfill
+  {\centering\songti\NEU@font{16}{23}\DateCN\par}
+  \vspace*{9mm}\clearpage}
+\newcommand{\NEU@titleEN}{%
+  \thispagestyle{empty}
+  \vspace*{22mm}
+  {\centering\bfseries\NEU@font{22}{32}\TitleEN\par}
+  \vspace{31mm}
+  {\centering\NEU@font{15}{24}by \AuthorEN\par
+    \vspace{21mm}
+    Supervisor: \SupervisorEN\par
+    \ifdefempty{\CoSupervisorEN}{}{Associate Supervisor: \CoSupervisorEN\par}
+    \vfill
+    Northeastern University\par\DateEN\par}
+  \vspace*{9mm}\clearpage}
+\newcommand{\NEUdeclarationtitle}{%
+  \thispagestyle{neudecl}\markboth{郑重声明}{}%
+  \vspace*{13mm}
+  {\centering\songti\bfseries\NEU@font{22}{32}郑\enspace 重\enspace 声\enspace 明\par}
+  \vspace{13mm}\songti\NEU@font{14}{23}\setlength{\parindent}{2\ccwd}}
+\newcommand{\NEUtitlepages}{%
+  \hypersetup{pageanchor=false}%
+  \ifNEUouter\NEU@outerpage\cleardoublepage\fi
+  \ifNEUinner\NEU@titleCN\NEU@titleEN\fi
+  \IfFileExists{signed-declaration.pdf}{%
+    \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{signed-declaration.pdf}%
+  }{\begingroup\input{front/declaration}\par\clearpage\endgroup}%
+  \cleardoublepage\hypersetup{pageanchor=true}}

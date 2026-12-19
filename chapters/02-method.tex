@@ -1,0 +1,34 @@
+% !TeX root = ../main.tex
+\chapter{模型与方法}\label{chap:method}
+\section{模型定义}
+\NEUexample{以下用匀速直线运动演示公式和表格的排版。设物体从原点出发，在直线上以恒定速度 $v$ 运动。时刻 $t$ 的位移 $s(t)$ 由\formularef{eq:position}给出。这里的数值由公式直接计算，仅用于展示排版。}
+\NEUexample{%
+\begin{equation}
+  s(t) = vt
+  \label{eq:position}
+\end{equation}
+式中，$s$ 为位移，单位为 $\mathrm{m}$；$v$ 为速度，单位为 $\mathrm{m/s}$；$t$ 为时间，单位为 $\mathrm{s}$。变量使用斜体，单位使用正体。}
+
+\section{参数与计算结果}
+\NEUexample{令 $v=2\,\mathrm{m/s}$，每隔 $1\,\mathrm{s}$ 取一个样本。\tabref{tab:motion}给出前 $4\,\mathrm{s}$ 的计算值。}
+% 表题位于上方。使用 booktabs 的三线表，交叉引用的标签放在 caption 之后。
+\NEUexample{%
+\begin{table}[htbp]
+  \centering
+  \caption{匀速运动的位移计算示例}\label{tab:motion}
+  \begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+    \toprule
+    序号 & 时间 $t/\mathrm{s}$ & 速度 $v/(\mathrm{m/s})$ & 位移 $s/\mathrm{m}$ \\
+    \midrule
+    1 & 0 & 2 & 0 \\
+    2 & 1 & 2 & 2 \\
+    3 & 2 & 2 & 4 \\
+    4 & 3 & 2 & 6 \\
+    5 & 4 & 2 & 8 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}}
+
+\section{本章小结}
+% 附件 9 示例要求除首章和末章外，每章结尾有本章小结。
+\NEUexample{等时间间隔下，位移的增量恒为 $2\,\mathrm{m}$。下一章用曲线斜率和相邻采样点的差值，分别检查表中位移与速度是否一致。}

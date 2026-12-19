@@ -1,0 +1,24 @@
+% !TeX root = ../main.tex
+\chapter{结果与分析}\label{chap:validation}
+\section{图形与数据}
+\NEUexample{将\tabref{tab:motion}中的时间作为横坐标，分别以位移和速度作为纵坐标，得到\figref{fig:motion}。左图展示位移随时间的变化，右图展示同一时间区间内的速度。}
+% 矢量图示例无需额外软件。换成自己的图片时，可把 \input 换成
+% \includegraphics[width=.95\linewidth]{figures/your-file.pdf}。
+\NEUexample{%
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{.48\linewidth}
+    \centering
+    \input{figures/position}
+    \caption{位移随时间的变化}\label{fig:position}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{.48\linewidth}
+    \centering
+    \input{figures/velocity}
+    \caption{速度随时间的变化}\label{fig:velocity}
+  \end{subfigure}
+  \caption{匀速直线运动的位移与速度}\label{fig:motion}
+\end{figure}}
+
+\section{计算结果核对}
+\NEUexample{在 $0$ 至 $4\,\mathrm{s}$ 内，位移由 $0$ 增至 $8\,\mathrm{m}$。从\figref{fig:motion}（\subref{fig:position}）可得直线斜率为 $8\,\mathrm{m}/(4\,\mathrm{s})=2\,\mathrm{m/s}$，与\figref{fig:motion}（\subref{fig:velocity}）的水平线对应。该核对只说明示例中两种表示一致。}

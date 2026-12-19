@@ -1,0 +1,10 @@
+% !TeX root = ../main.tex
+\chapter{补充计算}\label{app:extra}
+\section{差分计算}
+\NEUexample{附录单独按字母编号。取相邻两个采样时刻之差为 $\Delta t$，用\formularef{eq:diff}计算该区间的平均速度。}
+\NEUexample{%
+\begin{equation}
+  \bar{v}=\frac{s(t+\Delta t)-s(t)}{\Delta t}
+  \label{eq:diff}
+\end{equation}}
+\NEUexample{令 $t=1\,\mathrm{s}$，$\Delta t=1\,\mathrm{s}$。由正文的\tabref{tab:motion}可得，物体在该区间内的位移增量为 $2\,\mathrm{m}$，平均速度为 $2\,\mathrm{m/s}$。}

@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% 东北大学本科生毕业设计（论文）｜上传整个 ZIP，选择 XeLaTeX
+% 先改 info.tex，再打开 chapters/。排版设置由 neu-thesis.cls 统一管理。
+\documentclass{neu-thesis}
+\input{info}
+% 需要额外宏包或自定义命令时，写在这里。
+
+\begin{document}
+\NEUtitlepages                         % 外封、中英文扉页、声明或其签名扫描件
+
+\frontmatter
+\input{front/abstract-cn}
+\input{front/abstract-en}
+\tableofcontents
+
+\mainmatter
+\input{chapters/01-introduction}
+\input{chapters/02-method}
+\input{chapters/03-validation}
+% 需要更多章时，复制章节文件并在这里加一行 \input{chapters/04-...}。
+\input{chapters/conclusion}
+
+\NEUreferences{references}             % 数据库为 references.bib，按首次引用排序
+% \input{back/achievements}           % 有与学位论文相关的成果时取消注释
+\ifNEUappendices
+  \appendix
+  \input{back/appendix-a}
+  % \input{back/appendix-b}            % 新建文件后取消注释
+\fi
+\input{back/acknowledgements}
+
+\NEUbackcover
+\end{document}
